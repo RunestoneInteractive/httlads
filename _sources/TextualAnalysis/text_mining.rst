@@ -160,19 +160,16 @@ Exploratory Questions
 
 
 As you can see, the data frame is relatively simple. It consists of a session
-number, year, country code and text. Most of the text is hidden because Pandas
-doesn't want to make the notebook with unreadably long text strings. In reality,
-most of the texts are very lengthy! If you want to see the entire string, you
-can update Jupyter’s ``max_colwidth`` option to see it all. You'll probably want
-to set it back because, as you can see in the following example, looking at the
-entire thing is largely useless.
+number, year, country code and text. Pandas shortens long strings when it displays a
+data frame. To read one speech in full, set ``display.max_colwidth`` to
+``None`` inside ``pd.option_context``. When the block ends, pandas restores
+your previous column width.
 
 
 .. code:: python3
 
-   pd.set_option('display.max_colwidth', -1)
-   print(undf[(undf.year == 1970) & (undf.country == 'USA')].text)
-   pd.set_option('display.max_colwidth', 50)
+   with pd.option_context('display.max_colwidth', None):
+       print(undf[(undf.year == 1970) & (undf.country == 'USA')].text)
 
 
 .. rst-class:: longliteral
@@ -836,6 +833,10 @@ country ALB or EU might be. Somewhat distressingly, we see that in one case, the
 three digit code is used, and in another, a two digit code. We will want to
 augment this data using our world factbook data or the data we scraped. I have a
 complete table ready for you to load, so you don't have to scrape it again.
+
+The next cell illustrates a common problem when reading CSV files. If you
+see the ``UnicodeDecodeError`` shown below, continue to the next section to
+learn how to identify the file's encoding.
 
 
 .. code:: python3
